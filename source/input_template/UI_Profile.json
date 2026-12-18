@@ -1,0 +1,71 @@
+{
+ "_comment": "UI profile of a UI-based simulator for the physics module 'ui_simulator' (fcauto.uisim). Fill in every value that starts with 'TO BE FILLED BY THE USER'; the pre-run check lists the ones still missing. Positions are window-relative pixels (top-left of the main window); measure them for your simulator version and screen. Actions: menu:<command id> | button:<caption> | button:<window title>|<caption> | button:id:<control id> | point:<x>,<y> | settext:<window title>|<control id>|<text> | wait:<s> | waitwindow:<window title> | close:<window title>. Placeholders: {inst} (instance folder), {scenario}, {delay}, {ramp}, {fraction} (initiating event), {dt}, {i} and {t} (freeze time number and value). Optional values left empty use the defaults of src/fcauto/uisim.py. See the README and the docstring of that file.",
+ "program": {
+  "_about": "Simulator program. template_dir is copied to <output folder>\\ui_inst\\P1, P2, ... and each copy is started there (leave it empty to start in an empty instance folder)",
+  "template_dir": "TO BE FILLED BY THE USER: folder of the simulator with your plant model and initial state",
+  "exe": "TO BE FILLED BY THE USER: program file of the simulator (full path, or relative to the instance folder)",
+  "args": [],
+  "start_wait_s": ""
+ },
+ "_require_desktop": "Optional: false if the simulator works without a logged-on desktop (empty = true)",
+ "require_desktop": "",
+ "main_window": {
+  "_about": "Main window of the simulator: its title (or the beginning of it) and, optionally, its window class",
+  "title": "TO BE FILLED BY THE USER: title of the main window",
+  "class": ""
+ },
+ "answer_dialogs": [
+  {"_about": "Dialogs answered when they appear (start-up questions, information boxes). Delete this entry if there are none", "title_contains": "", "button": ""}
+ ],
+ "start_steps": ["TO BE FILLED BY THE USER (or delete): actions after the start, before the initiating event, e.g. selecting the initial state"],
+ "ie_steps": ["TO BE FILLED BY THE USER (or delete): actions that set the initiating event, with {scenario}, {delay}, {ramp}, {fraction}"],
+ "run_command": "TO BE FILLED BY THE USER: action that starts or resumes the calculation, e.g. menu:<id> or button:<caption>",
+ "stop_steps": [],
+ "close_steps": [],
+ "freeze": {
+  "_about": "How the freeze times of a sequence are given to the simulator before it starts (method csv: a text file; method odbc: SQL statements on a database file of the instance), and how the simulator shows that it stopped at a freeze time",
+  "method": "TO BE FILLED BY THE USER: csv or odbc",
+  "csv": {
+   "file": "TO BE FILLED BY THE USER: freeze-time file, relative to the instance folder",
+   "header": "",
+   "row": "TO BE FILLED BY THE USER: line per freeze time, e.g. {t}"
+  },
+  "odbc": {
+   "connection": "TO BE FILLED BY THE USER: ODBC connection string, e.g. DSN=<name>;",
+   "before_sql": [],
+   "row_sql": "TO BE FILLED BY THE USER: SQL statement per freeze time, with {i} and {t}"
+  },
+  "box_title_contains": "TO BE FILLED BY THE USER: text in the title or text of the window shown at a freeze time (the time is read from the last number in it)",
+  "box_dismiss": "",
+  "dismiss_before_actions": ""
+ },
+ "results": {
+  "_about": "Where the result rows are read (method csv: a text file that grows during the run; method odbc: a table of a database file). Column names must be the variable names of SimVarList.csv",
+  "method": "TO BE FILLED BY THE USER: csv or odbc",
+  "time_column": "TO BE FILLED BY THE USER: name of the time column (s)",
+  "csv": {
+   "file": "TO BE FILLED BY THE USER: result file, relative to the instance folder",
+   "delimiter": ""
+  },
+  "odbc": {
+   "connection": "TO BE FILLED BY THE USER: ODBC connection string of the result file",
+   "file": "",
+   "table": "TO BE FILLED BY THE USER: table with the result rows",
+   "_clear_sql": "Optional: SQL statements that remove the result rows of the previous event sequence before a new start",
+   "clear_sql": []
+  }
+ },
+ "release": {
+  "file": "TO BE FILLED BY THE USER: release file written by the simulator, relative to the instance folder (passed to the dose module)"
+ },
+ "error_window_title_contains": "",
+ "component_classes": [],
+ "component_max_size_px": "",
+ "component_tolerance_px": "",
+ "action_pause_s": "",
+ "collect_wait_s": "",
+ "components": {
+  "_about": "One entry per component (TC_Index of TC_List) switched in the KooN rows: caption of its button, or x and y (window-relative centre); optional tolerance (pixels), verify_var (result variable that must rise above 0.01 after the component is switched on), verify_pmax, verify_delay (s)",
+  "YOUR_TC_INDEX": {"caption": "TO BE FILLED BY THE USER", "x": "", "y": "", "tolerance": "", "verify_var": "", "verify_pmax": "", "verify_delay": ""}
+ }
+}

@@ -1,0 +1,7 @@
+# Packages needed to run the code from source (Windows 64-bit). Tested versions (verification environment): Python 3.11.1,
+# numpy 2.4.6, matplotlib 3.11.2, psutil 7.2.2, openpyxl 3.1.5
+numpy>=1.26
+matplotlib>=3.8
+psutil>=5.9
+openpyxl>=3.1      # only needed when DICE WB inputs are .xlsx files
+# Optional (not installed by default): pyodbc>=5.0, only for a UI profile that uses the odbc method

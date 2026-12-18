@@ -1,0 +1,4 @@
+{
+ "_comment": "Optional: KooN dependencies on the branch history (DICE format). Leave the list empty if there are none.",
+ "dependencies": []
+}
